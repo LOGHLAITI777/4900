@@ -19,11 +19,11 @@
   "@type": "Product",
   "name": "قميص أثر الرجالي",
   "description": "قميص رجالي راقٍ من أثر، مصنوع من أجود أنواع الأقمشة، متوفر بـ10 ألوان.",
-  "image": "1.webp",
+  "image": "8 (1).jpg",
   "brand": { "@type": "Brand", "name": "أثر" },
   "offers": {
     "@type": "Offer",
-    "price": "4900",
+    "price": "3700",
     "priceCurrency": "DZD",
     "availability": "https://schema.org/InStock",
     "url": "https://athar-shop.com/qamis-athar"
@@ -233,6 +233,33 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
   .color-btn { padding: 8px 14px; font-size: 13px; min-width: 80px; }
   .radio-group { flex-direction: column; }
 }
+
+/* ===== إضافات: اللون الثاني + رسالة الشكر ===== */
+.color-section { position: relative; }
+.add-color-btn { position: absolute; top: 12px; left: 12px; width: 36px; height: 36px; border-radius: 50%; background: #e53935; color: #fff; border: none; font-size: 26px; font-weight: 700; line-height: 1; display: flex; align-items: center; justify-content: center; padding-bottom: 3px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.28); font-family: 'Cairo', sans-serif; transition: background 0.2s, transform 0.2s; }
+.add-color-btn:hover { background: #c62828; transform: scale(1.08); }
+.color2-note { text-align: center; font-size: 13px; color: #555; margin: -2px 0 6px; }
+.remove-color-btn { background: none; border: none; color: #b71c1c; text-decoration: underline; font-family: 'Cairo', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 4px; }
+.color2-btn { padding: 12px 26px; border: none; border-radius: 14px; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; min-width: 110px; min-height: 52px; transition: all 0.25s ease; }
+.color2-btn:hover { transform: translateY(-2px); }
+.color2-btn.active { transform: scale(1.08); box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+.size2-btn { background-image: url('Qamisso.png'); background-size: 85%; background-repeat: no-repeat; background-position: center 38%; background-color: transparent; border: none; outline: none; width: 88px; height: 88px; font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; transition: all 0.2s; font-family: 'Cairo', sans-serif; color: #000; }
+.size2-btn:hover { transform: scale(1.07); }
+.size2-btn.active { transform: scale(1.11); filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35)); }
+.thanks-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.thanks-card { background: #fff; border-radius: 18px; max-width: 440px; width: 100%; padding: 28px 22px; text-align: center; }
+.thanks-check { width: 60px; height: 60px; border-radius: 50%; background: #1a7a1a; color: #fff; font-size: 32px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+.thanks-card h2 { font-size: 22px; margin-bottom: 10px; }
+.thanks-card p { line-height: 1.9; color: #333; margin-bottom: 6px; }
+.thanks-total { background: #f6f6f6; border-radius: 10px; padding: 10px 12px; margin: 12px 0; font-weight: 700; }
+.thanks-card button { margin-top: 8px; min-height: 46px; padding: 0 34px; border: none; border-radius: 30px; background: #000; color: #fff; font-family: 'Cairo', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; }
+@media (max-width: 600px) {
+  .size2-btn { width: 56px; height: 56px; min-width: 56px; min-height: 56px; font-size: 13px; }
+  .size2-btn[data-size="54"] { font-size: 14px; }
+  .size2-btn[data-size="56"] { width: 58px; height: 58px; font-size: 15px; }
+  .size2-btn[data-size="58"] { width: 62px; height: 62px; font-size: 16px; }
+  .color2-btn { padding: 8px 14px; font-size: 13px; min-width: 80px; }
+}
 </style>
 </head>
 <body>
@@ -261,8 +288,23 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
 </div>
 
 <div class="color-section">
+  <button type="button" class="add-color-btn" id="addColorBtn" aria-label="إضافة لون ثان" title="إضافة لون ثان">+</button>
   <div class="section-label" style="margin-top:0;">يرجى اختيار اللون المناسب</div>
   <div class="colors-wrapper" id="colorGallery"></div>
+</div>
+
+<div class="color-section hidden" id="color2Section">
+  <div class="section-label" style="margin-top:0;">اللون الثاني</div>
+  <div class="color2-note">تُضاف قطعة واحدة بهذا اللون إلى طلبك</div>
+  <div class="colors-wrapper" id="colorGallery2"></div>
+  <div class="section-label">مقاس القطعة الثانية</div>
+  <div class="sizes" id="sizesContainer2">
+    <button class="size2-btn" data-size="52" type="button">52</button>
+    <button class="size2-btn" data-size="54" type="button">54</button>
+    <button class="size2-btn" data-size="56" type="button">56</button>
+    <button class="size2-btn" data-size="58" type="button">58</button>
+  </div>
+  <div style="text-align:center;"><button type="button" class="remove-color-btn" id="removeColorBtn">إزالة اللون الثاني</button></div>
 </div>
 
 <div class="section-label">يرجى اختيار المقاس المناسب</div>
@@ -391,6 +433,18 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
 
 </main>
 
+<div class="thanks-overlay hidden" id="thanksOverlay" role="dialog" aria-modal="true" aria-labelledby="thanksName">
+  <div class="thanks-card">
+    <div class="thanks-check" aria-hidden="true">&#10003;</div>
+    <h2 id="thanksName">شكراً لك</h2>
+    <p>تم تأكيد طلبك بنجاح.</p>
+    <p>سنتصل بك قريباً لتأكيد التفاصيل وترتيب التوصيل إن شاء الله.</p>
+    <div class="thanks-total" id="thanksTotal"></div>
+    <button type="button" id="thanksClose">حسناً</button>
+  </div>
+</div>
+
+
 <div class="whatsapp-float">
   <a href="https://wa.me/213550878281" target="_blank" rel="noopener" aria-label="واتساب">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -443,6 +497,9 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
   var currentSlideIdx = 0;
   var activeColorIdx = 0;
   var isSubmitting = false;
+  var secondActive = false;
+  var selectedColor2 = null;
+  var selectedSize2 = null;
 
   var deliveryPrices = {1:{office:1080,home:1450},2:{office:580,home:850},3:{office:680,home:950},4:{office:580,home:800},5:{office:580,home:900},6:{office:580,home:900},7:{office:680,home:950},8:{office:780,home:1200},9:{office:530,home:700},10:{office:580,home:750},11:{office:1280,home:1650},12:{office:580,home:950},13:{office:580,home:900},14:{office:530,home:850},15:{office:580,home:750},16:{office:530,home:600},17:{office:680,home:950},18:{office:580,home:900},19:{office:580,home:850},20:{office:630,home:900},21:{office:580,home:900},22:{office:580,home:900},23:{office:580,home:900},24:{office:580,home:850},25:{office:580,home:850},26:{office:580,home:850},27:{office:580,home:900},28:{office:580,home:900},29:{office:580,home:900},30:{office:680,home:1000},31:{office:580,home:850},32:{office:680,home:1100},34:{office:580,home:850},35:{office:430,home:500},36:{office:580,home:900},38:{office:530,home:900},39:{office:680,home:1000},40:{office:510,home:900},41:{office:580,home:900},42:{office:580,home:800},43:{office:580,home:900},44:{office:580,home:900},45:{office:680,home:1200},46:{office:580,home:900},47:{office:680,home:950},48:{office:580,home:900},49:{office:1080,home:1450},51:{office:680,home:950},52:{office:1080,home:1450},53:{office:1280,home:1650},55:{office:680,home:950},58:{office:680,home:1100}};
   var UNAVAILABLE_WILAYAS = [33, 37, 50, 54, 56, 57];
@@ -675,7 +732,7 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
       delivery = (price != null) ? price : 0;
     }
 
-    var products = PRODUCT_PRICE * qty;
+    var products = PRODUCT_PRICE * (qty + (secondActive ? 1 : 0));
     var pc = $('products-cost'); if (pc) pc.textContent = products + ' دج';
     var dc = $('delivery-cost'); if (dc) dc.textContent = delivery + ' دج';
     var tc = $('total-cost'); if (tc) tc.textContent = (products + delivery) + ' دج';
@@ -719,6 +776,79 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
     box.className = 'message-box';
   }
 
+  function buildColorGallery2() {
+    var gallery = $('colorGallery2');
+    if (!gallery) return;
+    gallery.innerHTML = '';
+    COLORS.forEach(function (c) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'color2-btn';
+      btn.style.background = c.hex;
+      btn.style.color = c.textColor;
+      btn.textContent = c.label;
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.color2-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        selectedColor2 = c.id;
+      });
+      gallery.appendChild(btn);
+    });
+  }
+
+  function selectSize2(btn) {
+    document.querySelectorAll('.size2-btn').forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    selectedSize2 = btn.dataset.size;
+  }
+
+  function toggleSecond(on) {
+    secondActive = !!on;
+    var sec = $('color2Section'), add = $('addColorBtn');
+    if (secondActive) {
+      if (sec) sec.classList.remove('hidden');
+      if (add) add.classList.add('hidden');
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      if (sec) sec.classList.add('hidden');
+      if (add) add.classList.remove('hidden');
+      selectedColor2 = null;
+      selectedSize2 = null;
+      document.querySelectorAll('.color2-btn, .size2-btn').forEach(function (b) { b.classList.remove('active'); });
+    }
+    updateSummary();
+  }
+
+  function showThanks(name, total) {
+    var ov = $('thanksOverlay');
+    if (!ov) return;
+    $('thanksName').textContent = name ? 'شكراً لك يا ' + name : 'شكراً لك';
+    $('thanksTotal').textContent = 'المبلغ الإجمالي: ' + total + ' دج (الدفع عند الاستلام)';
+    ov.classList.remove('hidden');
+    var cb = $('thanksClose'); if (cb) cb.focus();
+  }
+
+  function closeThanks() {
+    var ov = $('thanksOverlay');
+    if (ov) ov.classList.add('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function initSecond() {
+    buildColorGallery2();
+    var add = $('addColorBtn'); if (add) add.addEventListener('click', function () { toggleSecond(true); });
+    var rem = $('removeColorBtn'); if (rem) rem.addEventListener('click', function () { toggleSecond(false); });
+    document.querySelectorAll('.size2-btn').forEach(function (b) {
+      b.addEventListener('click', function () { selectSize2(this); });
+    });
+    var tc = $('thanksClose'); if (tc) tc.addEventListener('click', closeThanks);
+    var ov = $('thanksOverlay');
+    if (ov) ov.addEventListener('click', function (e) { if (e.target === ov) closeThanks(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && ov && !ov.classList.contains('hidden')) closeThanks();
+    });
+  }
+
   async function submitOrder() {
     if (isSubmitting) return;
 
@@ -759,6 +889,7 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
     if (altPhone && !PHONE_REGEX.test(altPhone)) { showMessage('رقم الهاتف الاحتياطي غير صحيح.', 'error'); return; }
     if (!selectedColor) { showMessage('يرجى اختيار اللون.', 'error'); return; }
     if (!size) { showMessage('يرجى اختيار المقاس.', 'error'); return; }
+    if (secondActive && (!selectedColor2 || !selectedSize2)) { showMessage('يرجى اختيار لون ومقاس القطعة الثانية.', 'error'); return; }
     if (!isDeliveryAvailable(wilayaIndex)) { showMessage('التوصيل غير متاح حالياً لهذه الولاية.', 'warning'); return; }
     if (method === 'office' && !officeName) { showMessage('يرجى اختيار المكتب.', 'error'); return; }
     if (method === 'home' && !communeName) { showMessage('يرجى اختيار البلدية.', 'error'); return; }
@@ -778,6 +909,14 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
     // ✅ FIX: تمرير eventID للحدث InitiateCheckout
     trackEvent('InitiateCheckout', {}, dedupKey + '_ic');
 
+    var produitStr = PRODUCT_NAME + ' - ' + colorLabel + ' - ' + size + ' - (' + qty + ')';
+    if (secondActive) {
+      var color2Label = '';
+      for (var j = 0; j < COLORS.length; j++) if (COLORS[j].id === selectedColor2) { color2Label = COLORS[j].label; break; }
+      produitStr += ' + ' + color2Label + ' - ' + selectedSize2 + ' - (1)';
+    }
+    var totalQty = qty + (secondActive ? 1 : 0);
+
     var formatPhone = function (p) { return p.startsWith('0') ? '+213' + p.slice(1) : p; };
 
     var now = new Date();
@@ -789,8 +928,8 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
       "Nom Complet": fullName,
       "Téléphone 1": formatPhone(phone),
       "Téléphone 2": altPhone ? formatPhone(altPhone) : '',
-      "Produit": PRODUCT_NAME + ' - ' + colorLabel + ' - ' + size + ' - (' + qty + ')',
-      "Quantité": qty,
+      "Produit": produitStr,
+      "Quantité": totalQty,
       "Sku": "",
       "Type de stock": "",
       "Adresse": method === 'home' ? adresse : '',
@@ -824,10 +963,12 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
       trackEvent('Purchase', { value: total, currency: 'DZD' }, dedupKey + '_pr');
 
       showMessage('تمّ تأكيد طلبك ... سنتصل بك إن شاء اللَّه.', 'success');
+      showThanks(fullName, total);
 
       var form = $('order-form'); if (form) form.reset();
       document.querySelectorAll('.size-btn').forEach(function (b) { b.classList.remove('active'); });
       selectedSize = null;
+      toggleSecond(false);
       selectedColor = COLORS[0].id;
       buildColorGallery();
       loadColorImages(0, 0);
@@ -897,6 +1038,7 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
       handleDeliveryChange();
       updateSummary();
 
+      initSecond();
       console.log('[ATHAR] init done. Colors:', COLORS.length);
     } catch (err) {
       console.error('[ATHAR] INIT ERROR:', err);
