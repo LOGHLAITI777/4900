@@ -426,7 +426,7 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
 (function () {
   'use strict';
 
-  var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzvql_paFOvksg1GKdS6AtieA4BAHMni5sGE2Vx2skqWHIORLK0v_3Z_9Ovnu2CKu7fhw/exec';
+  var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyQHxsbECsfKLSPE0Wf6OMDWAYVs7tFTqTuSCK7JfCdxRZBrBq6TB9-bdV-H7Vu8ROifg/exec';
   var PRODUCT_NAME = 'أريور';
   var PRODUCT_PRICE = 4900;
   var MAX_QUANTITY = 10;
@@ -467,6 +467,8 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
   var currentSlideIdx = 0;
   var activeColorIdx = 0;
   var isSubmitting = false;
+  var formStartedAt = 0;
+  var MIN_FILL_SECONDS = 4;
 
   var deliveryPrices = {1:{office:1080,home:1450},2:{office:580,home:850},3:{office:680,home:950},4:{office:580,home:800},5:{office:580,home:900},6:{office:580,home:900},7:{office:680,home:950},8:{office:780,home:1200},9:{office:530,home:700},10:{office:580,home:750},11:{office:1280,home:1650},12:{office:580,home:950},13:{office:580,home:900},14:{office:530,home:850},15:{office:580,home:750},16:{office:530,home:600},17:{office:680,home:950},18:{office:580,home:900},19:{office:580,home:850},20:{office:630,home:900},21:{office:580,home:900},22:{office:580,home:900},23:{office:580,home:900},24:{office:580,home:850},25:{office:580,home:850},26:{office:580,home:850},27:{office:580,home:900},28:{office:580,home:900},29:{office:580,home:900},30:{office:680,home:1000},31:{office:580,home:850},32:{office:680,home:1100},34:{office:580,home:850},35:{office:430,home:500},36:{office:580,home:900},38:{office:530,home:900},39:{office:680,home:1000},40:{office:510,home:900},41:{office:580,home:900},42:{office:580,home:800},43:{office:580,home:900},44:{office:580,home:900},45:{office:680,home:1200},46:{office:580,home:900},47:{office:680,home:950},48:{office:580,home:900},49:{office:1080,home:1450},51:{office:680,home:950},52:{office:1080,home:1450},53:{office:1280,home:1650},55:{office:680,home:950},58:{office:680,home:1100}};
   var UNAVAILABLE_WILAYAS = [33, 37, 50, 54, 56, 57];
@@ -859,6 +861,9 @@ var ATHAR_COMMUNES = [
      *   _pr  = Purchase
      * إذا أرسلت نفس event_id من CAPI، ستدمج Meta الحدثين تلقائياً.
      */
+    var fillSeconds = formStartedAt ? Math.round((Date.now() - formStartedAt) / 1000) : 0;
+    if (fillSeconds < MIN_FILL_SECONDS) { showMessage('يرجى مراجعة معلوماتك ثم اضغط على تأكيد الطلب مرة أخرى.', 'warning'); if (!formStartedAt) formStartedAt = Date.now(); return; }
+
     var cleanPhone = phone.replace(/\D/g, '');
     var dedupKey = 'ord_' + Date.now() + '_' + cleanPhone + '_' + Math.random().toString(36).slice(2, 7);
 
@@ -872,9 +877,10 @@ var ATHAR_COMMUNES = [
 
     var payload = {
       "Nom Complet": fullName,
+      "fill_seconds": fillSeconds,
       "Téléphone 1": formatPhone(phone),
       "Téléphone 2": altPhone ? formatPhone(altPhone) : '',
-      "Produit": PRODUCT_NAME + '  ' + colorLabel + '  ' + size,
+      "Produit": PRODUCT_NAME + ' = ' + colorLabel + ' = ' + size,
       "Quantité": qty,
       "Sku": "",
       "Type de stock": "",
@@ -901,6 +907,7 @@ var ATHAR_COMMUNES = [
         body: JSON.stringify(payload)
       });
       var out = await res.json();
+      if (out.message === 'duplicate') { showMessage('طلبك مسجل من قبل، سنتصل بك إن شاء الله.', 'warning'); return; }
       if (out.result !== 'success') throw new Error(out.message || 'save failed');
 
       // ✅ FIX: تمرير eventID للحدث Lead
@@ -983,6 +990,7 @@ var ATHAR_COMMUNES = [
       var started = false;
       $('order-form').addEventListener('focusin', function () {
         if (started) return;
+        formStartedAt = Date.now();
         started = true;
         trackEvent('InitiateCheckout', { value: PRODUCT_PRICE, currency: 'DZD' });
       });
