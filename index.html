@@ -239,6 +239,7 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
 .thanks-check { font-size:48px; color:#1a7a1a; }
 .thanks-total { font-weight:800; margin:10px 0; }
 .thanks-card button { background:#000; color:#fff; border:none; border-radius:30px; padding:10px 40px; font:700 16px 'Cairo',sans-serif; cursor:pointer; }
+.visit-counter { display:table; margin:14px auto 0; background:#000; color:#fff; border-radius:8px; padding:3px 12px; font-size:12px; font-weight:600; }
 </style>
 </head>
 <body>
@@ -397,6 +398,7 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
   <div class="company-box">
     <a href="Tawssil.html"><img src="ZR Black logo.svg" alt="ZR Express" style="cursor:pointer;" loading="lazy"></a>
   </div>
+  <div class="visit-counter hidden" id="visitCounter">👁 عدد الزوار: <span id="visitCount"></span></div>
 </div>
 
 </main>
@@ -426,7 +428,7 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
 (function () {
   'use strict';
 
-  var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxuud1Qv-xy_SljyjcT2oCDs28eqYvzQSTCNH6NDy_bYB6QNoc-_-ccgUbu5zMLTjbrfg/exec';
+  var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyfvr9SNaV6_j1KG5cPqcIxj-wch6gEzQywQGC5q-au0tTT1-z5RWhStypzxggoPjXJaw/exec';
   var PRODUCT_NAME = 'أريور';
   var PRODUCT_PRICE = 4900;
   var MAX_QUANTITY = 10;
@@ -940,7 +942,23 @@ var ATHAR_COMMUNES = [
     }
   }
 
+  // عداد الزوار: يحسب كل متصفح مرة واحدة في اليوم
+  function loadVisitCounter() {
+    var today = new Date().toDateString(), counted = false;
+    try { counted = localStorage.getItem('athar_visit') === today; } catch (e) {}
+    fetch(GOOGLE_SCRIPT_URL + '?action=' + (counted ? 'count' : 'visit'))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (typeof d.count !== 'number') return;
+        $('visitCount').textContent = d.count;
+        $('visitCounter').classList.remove('hidden');
+        try { localStorage.setItem('athar_visit', today); } catch (e) {}
+      })
+      .catch(function () {});
+  }
+
   function initPage() {
+    setTimeout(loadVisitCounter, 0); // منفصل حتى لا يعطّل الصفحة إن فشل
     try {
       console.log('[ATHAR] init start');
 
