@@ -31,6 +31,7 @@
 }
 </script>
 
+<link rel="preload" as="image" href="1.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://connect.facebook.net">
@@ -59,14 +60,15 @@ src="https://www.facebook.com/tr?id=1004244919388577&ev=PageView&noscript=1"
 /></noscript>
 
 <link rel="icon" href="Favicon.png" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Cairo', sans-serif; background: #fafafa; color: #000; }
 .container { max-width: 800px; margin: auto; padding: 15px; }
 
 .black-header { background: #000; padding: 12px 0; text-align: center; }
-.logo-box img { height: 48px; display: block; margin: 0 auto; }
+.logo-box img { width: auto; height: 48px; display: block; margin: 0 auto; }
 
 .slider-container { position: relative; max-width: 500px; margin: 0 auto 20px; direction: ltr; }
 .slider { display: flex; overflow: hidden; border-radius: 12px; background: #f0f0f0; }
@@ -152,7 +154,7 @@ body { font-family: 'Cairo', sans-serif; background: #fafafa; color: #000; }
 .quantity-btn:hover { background: #e0e0e0; }
 .quantity-input { width: 60px; text-align: center; font-size: 18px; border: 1px solid #ddd; border-radius: 10px; padding: 8px; font-family: 'Cairo', sans-serif; }
 
-.quantity-note { background: #e53935; color: #fff; border-radius: 20px; padding: 7px 16px; font-size: 13px; font-weight: 700; text-align: center; margin: -10px auto 18px; display: inline-block; direction: rtl; }
+.quantity-note { background: #c62828; color: #fff; border-radius: 20px; padding: 7px 16px; font-size: 13px; font-weight: 700; text-align: center; margin: -10px auto 18px; display: inline-block; direction: rtl; }
 .quantity-note-wrap { text-align: center; }
 
 .product-description { margin: 20px 0; }
@@ -240,13 +242,36 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
 .thanks-total { font-weight:800; margin:10px 0; }
 .thanks-card button { background:#000; color:#fff; border:none; border-radius:30px; padding:10px 40px; font:700 16px 'Cairo',sans-serif; cursor:pointer; }
 .visit-counter { display:table; margin:14px auto 0; background:#000; color:#fff; border-radius:8px; padding:3px 12px; font-size:12px; font-weight:600; }
+.thumbnails { min-height: 54px; }
+@media (max-width: 420px) { .colors-wrapper { min-height: 244px; align-content: flex-start; } }
+.group-label { display: block; font-weight: 600; margin-bottom: 5px; }
+.price-text { display: inline-block; background: #000; color: #fff; font-size: 26px; font-weight: 800; padding: 6px 32px; border-radius: 30px; }
+.sticky-order { display: none; }
+@media (max-width: 600px) {
+  .sticky-order { display: block; position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 999; background: #1a7a1a; color: #fff; border: none; border-radius: 30px; padding: 13px; font: 800 17px 'Cairo', sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+  .whatsapp-float { bottom: 80px; }
+  body { padding-bottom: 70px; }
+}
+.chart-btn { background: #fff; border: 2px solid #000; border-radius: 30px; padding: 7px 20px; font: 700 14px 'Cairo', sans-serif; color: #000; cursor: pointer; }
+.chart { margin: auto; border: none; border-radius: 16px; padding: 0; width: min(92vw, 420px); direction: rtl; }
+.chart::backdrop { background: rgba(0,0,0,.6); }
+.chart-head { display: flex; direction: ltr; justify-content: space-between; align-items: center; background: #000; padding: 10px 14px; }
+.chart-head img { height: 34px; width: auto; }
+.chart-head button { background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
+.chart table { width: 100%; border-collapse: collapse; text-align: center; font-size: 14px; }
+.chart th, .chart td { padding: 11px 6px; border-bottom: 1px solid #eee; }
+.chart p { padding: 14px; font-size: 13px; line-height: 1.8; }
+.thanks-logo { background: #000; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+.thanks-logo img { display: block; margin: 0 auto; height: 40px; width: auto; }
+.pay-note { color: #c62828; font-weight: 800; margin-top: 12px; }
+.review { background: #f4f4f4; border-radius: 12px; padding: 10px 14px; margin: 8px 0; }
 </style>
 </head>
 <body>
 
 <header class="black-header">
   <div class="logo-box">
-    <img src="logooo.png" alt="ATHAR">
+    <img src="logooo.png" alt="ATHAR" width="253" height="96">
   </div>
 </header>
 
@@ -256,15 +281,13 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
   <button class="slider-btn next" id="nextBtn" aria-label="التالي" type="button">&#9654;</button>
   <button class="slider-btn prev" id="prevBtn" aria-label="السابق" type="button">&#9664;</button>
   <div class="slider">
-    <img id="mainSliderImg" src="1.webp" alt="قميص أثر" loading="eager" width="450" height="450">
+    <img id="mainSliderImg" src="1.webp" alt="قميص أثر" loading="eager" fetchpriority="high" width="900" height="1200">
   </div>
   <div class="thumbnails" id="thumbnails"></div>
 </div>
 
 <div class="price-wrapper">
-  <div class="price-img-container">
-    <img src="Somtoo.png" alt="السعر 4900 دج">
-  </div>
+  <div class="price-text">4900 دج</div>
 </div>
 
 <div class="cod-note">✅ الدفع عند الاستلام</div>
@@ -275,6 +298,7 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
 </div>
 
 <div class="section-label">يرجى اختيار المقاس المناسب</div>
+<div style="text-align:center"><button type="button" class="chart-btn" id="chartOpen">📏 جدول المقاسات</button></div>
 <div class="sizes" id="sizesContainer">
   <button class="size-btn" data-size="52" id="size52Btn" type="button">52</button>
   <button class="size-btn" data-size="54" type="button">54</button>
@@ -286,7 +310,7 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
 <div class="quantity-section">
   <div class="quantity-control">
     <button class="quantity-btn" id="qtyMinus" type="button" aria-label="تقليل">-</button>
-    <input type="number" class="quantity-input" id="quantity" value="1" min="1" max="10" inputmode="numeric">
+    <input type="number" class="quantity-input" id="quantity" aria-label="الكمية" value="1" min="1" max="10" inputmode="numeric">
     <button class="quantity-btn" id="qtyPlus" type="button" aria-label="زيادة">+</button>
   </div>
 </div>
@@ -298,7 +322,20 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
 <div class="product-description">
   <div class="desc-title">وصف المنتج</div>
   <div class="desc-body">
-    اكتشف أناقتك مع قميصنا الرجالي الراقي من أثر، المصنوع من أجود أنواع الأقمشة التي تمنحك راحة استثنائية طوال اليوم. تصميم عصري يجمع بين الفخامة والعملية، متوفر بـ10 ألوان تناسب مختلف المناسبات.
+    قميص أثر الرجالي بقماش شتوي مقلّم (مخطط)، يُغسل مثل الأقمصة الشتوية. تصميم عصري يجمع بين الفخامة والعملية، متوفر بـ10 ألوان.
+  </div>
+</div>
+
+<div class="product-description">
+  <div class="desc-title">سياسة الاستبدال</div>
+  <div class="desc-body">الاستبدال مضمون في حالة خطأ في المقاس أو اللون، أو عيب في التصنيع، في ظرف أقصاه 3 أيام. تكلفة التوصيل تُحسب وفق شروط الاستبدال.
+</div>
+
+<div class="product-description">
+  <div class="desc-title">من رسائل زبائننا عن منتجاتنا</div>
+  <div class="desc-body">
+    <blockquote class="review">السلام عليكم خويا ان شاء الله راك بخير، إستلمت طلبيتي ليوم، شكرا عجبتني بزاف، ربي يباركلك ان شاء الله</blockquote>
+    <blockquote class="review">يعطيكم الصحة. و صلتني الطلبية. ماشاء الله مقارنة مع السعر المناسب ❤️</blockquote>
   </div>
 </div>
 
@@ -329,8 +366,8 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
     </div>
 
     <div class="form-group">
-      <label><span class="required">*</span>طريقة التوصيل</label>
-      <div class="radio-group" id="deliveryMethodGroup">
+      <div class="group-label" id="deliveryLabel"><span class="required">*</span>طريقة التوصيل</div>
+      <div class="radio-group" id="deliveryMethodGroup" role="radiogroup" aria-labelledby="deliveryLabel">
         <label class="office-option">
           <input type="radio" name="deliveryMethod" value="office" checked> توصيل للمكتب
         </label>
@@ -374,14 +411,13 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
     </div>
 
     <button type="submit" class="submit-btn" id="submit-button">تأكيد الطلب</button>
-    <div class="cod-note">لا تدفع شيئاً الآن، الدفع عند الاستلام</div>
     <div id="messageBox" class="message-box" role="alert" aria-live="polite"></div>
   </form>
 </div>
 
 <div class="footer">
   <div class="social-links">
-    <a href="https://www.facebook.com/profile.php?id=100080664548094" target="_blank" rel="noopener" class="social-btn" style="background:#1877F2;">
+    <a href="https://www.facebook.com/profile.php?id=100080664548094" target="_blank" rel="noopener" class="social-btn" style="background:#0b5fcc;">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
       فيسبوك
     </a>
@@ -398,19 +434,20 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
   <div class="company-box">
     <a href="Tawssil.html"><img src="ZR Black logo.svg" alt="ZR Express" style="cursor:pointer;" loading="lazy"></a>
   </div>
-  <div class="visit-counter hidden" id="visitCounter">👁 عدد الزوار: <span id="visitCount"></span></div>
 </div>
 
 </main>
 
 <div class="thanks-overlay hidden" id="thanksOverlay" role="dialog" aria-modal="true" aria-labelledby="thanksName">
   <div class="thanks-card">
+    <div class="thanks-logo"><img src="logooo.png" alt="ATHAR" width="253" height="96"></div>
     <div class="thanks-check" aria-hidden="true">&#10003;</div>
     <h2 id="thanksName">شكراً لك</h2>
     <p>تم تأكيد طلبك بنجاح.</p>
     <p>سنتصل بك قريباً لتأكيد التفاصيل وترتيب التوصيل إن شاء الله.</p>
     <div class="thanks-total" id="thanksTotal"></div>
     <button type="button" id="thanksClose">حسناً</button>
+    <p class="pay-note">لا تدفع شيئاً الآن، الدفع عند الاستلام</p>
   </div>
 </div>
 
@@ -942,23 +979,8 @@ var ATHAR_COMMUNES = [
     }
   }
 
-  // عداد الزوار: يحسب كل متصفح مرة واحدة في اليوم
-  function loadVisitCounter() {
-    var today = new Date().toDateString(), counted = false;
-    try { counted = localStorage.getItem('athar_visit') === today; } catch (e) {}
-    fetch(GOOGLE_SCRIPT_URL + '?action=' + (counted ? 'count' : 'visit'))
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (typeof d.count !== 'number') return;
-        $('visitCount').textContent = d.count;
-        $('visitCounter').classList.remove('hidden');
-        try { localStorage.setItem('athar_visit', today); } catch (e) {}
-      })
-      .catch(function () {});
-  }
-
   function initPage() {
-    setTimeout(loadVisitCounter, 0); // منفصل حتى لا يعطّل الصفحة إن فشل
+    
     try {
       console.log('[ATHAR] init start');
 
@@ -1047,6 +1069,35 @@ var ATHAR_COMMUNES = [
     initPage();
   }
 
+})();
+</script>
+<button type="button" class="sticky-order" id="stickyOrder">اطلب الآن – 4900 دج</button>
+<script>
+(function () {
+  var btn = document.getElementById('stickyOrder');
+  var card = document.querySelector('.order-card');
+  btn.addEventListener('click', function () {
+    var target = document.querySelector('.size-btn.active') ? card : document.querySelector('.color-section');
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      btn.classList.toggle('hidden', e[0].isIntersecting);
+    }).observe(card);
+  }
+})();
+</script>
+<dialog class="chart" id="sizeChart" aria-label="جدول المقاسات">
+  <div class="chart-head"><img src="logooo.png" alt="ATHAR" width="253" height="96" loading="lazy"><button type="button" id="chartClose" aria-label="إغلاق">✕</button></div>
+  <table><thead><tr><th>المقاس</th><th>الطول المناسب</th><th>الوزن التقريبي</th></tr></thead><tbody><tr><th scope="row">52</th><td>160–170 سم</td><td>60–70 كغ</td></tr><tr><th scope="row">54</th><td>170–178 سم</td><td>70–88 كغ</td></tr><tr><th scope="row">56</th><td>178–185 سم</td><td>88–95 كغ</td></tr><tr><th scope="row">58</th><td>185–195 سم</td><td>95–105 كغ</td></tr></tbody></table>
+  <p>هذه المقاسات تقديرية وليست جدول مقاسات معتمداً، عند الاتصال بكم يتم تأكيدها بحول الله تعالى.</p>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('sizeChart');
+  document.getElementById('chartOpen').addEventListener('click', function () { d.showModal(); });
+  document.getElementById('chartClose').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
 })();
 </script>
 </body>
