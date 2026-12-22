@@ -399,7 +399,18 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
       <label for="address">العنوان الكامل (اختياري)</label>
       <input type="text" id="address" placeholder="شارع، حي، إلخ">
     </div>
+    <div class="summary" id="summarySection">
+      <div class="summary-row"><span>اختيارك</span><span id="choice-text"></span></div>
+      <div class="summary-row"><span>سعر المنتج</span><span id="products-cost">0 دج</span></div>
+      <div class="summary-row"><span>سعر التوصيل</span><span id="delivery-cost">اختر الولاية</span></div>
+      <div class="total-row"><span id="total-label">دون التوصيل</span><span id="total-cost">0 دج</span></div>
+    </div>
 
+    <button type="submit" class="submit-btn" id="submit-button">تأكيد الطلب</button>
+    <div id="messageBox" class="message-box" role="alert" aria-live="polite"></div>
+  </form>
+</div>
+    
 <div class="product-description">
   <div class="desc-title">وصف المنتج</div>
   <div class="desc-body">
@@ -423,18 +434,6 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
     <img class="review-shot" src="502.webp" alt="تعليق الزبون نيا من تبسة على منتجات أثر" width="720" height="222" loading="lazy">    
     <img class="review-shot" src="503.webp" alt="تعليق الزبون خليل سوق أهراس على منتجات أثر" width="720" height="222" loading="lazy">    
   </div>
-</div>
-
-    <div class="summary" id="summarySection">
-      <div class="summary-row"><span>اختيارك</span><span id="choice-text"></span></div>
-      <div class="summary-row"><span>سعر المنتج</span><span id="products-cost">0 دج</span></div>
-      <div class="summary-row"><span>سعر التوصيل</span><span id="delivery-cost">اختر الولاية</span></div>
-      <div class="total-row"><span id="total-label">دون التوصيل</span><span id="total-cost">0 دج</span></div>
-    </div>
-
-    <button type="submit" class="submit-btn" id="submit-button">تأكيد الطلب</button>
-    <div id="messageBox" class="message-box" role="alert" aria-live="polite"></div>
-  </form>
 </div>
 
 <div class="footer">
