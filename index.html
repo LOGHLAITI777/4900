@@ -265,6 +265,14 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
 .thanks-logo img { display: block; margin: 0 auto; height: 40px; width: auto; }
 .pay-note { color: #c62828; font-weight: 800; margin-top: 12px; }
 .review { background: #f4f4f4; border-radius: 12px; padding: 10px 14px; margin: 8px 0; }
+.hero-title { text-align:center; font-size:22px; font-weight:800; line-height:1.5; margin:0 0 4px; }
+.hero-sub { text-align:center; font-size:14px; color:#444; margin-bottom:12px; }
+.trust { list-style:none; text-align:center; font-size:13px; font-weight:600; line-height:2; margin-bottom:8px; }
+.radio-group label.office-option { background:#fff; }
+.radio-group label:has(input:checked) { border-color:#000; background:#f0f0f0; }
+.total-row span { white-space:nowrap; }
+@media (max-width:600px) { .total-row { padding:14px 18px; font-size:17px; } }
+.review-shot { display:block; width:100%; height:auto; border:1px solid #eee; border-radius:12px; margin:8px 0; }
 </style>
 </head>
 <body>
@@ -276,6 +284,9 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
 </header>
 
 <main class="container">
+
+<h1 class="hero-title">قميص أثر الرجالي</h1>
+<p class="hero-sub">أناقة كلاسيكية تليق بك في كل مناسبة</p>
 
 <div class="slider-container">
   <button class="slider-btn next" id="nextBtn" aria-label="التالي" type="button">&#9654;</button>
@@ -290,7 +301,11 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
   <div class="price-text">4900 دج</div>
 </div>
 
-<div class="cod-note">✅ الدفع عند الاستلام</div>
+<ul class="trust">
+  <li class="cod-note">✅ الدفع عند الاستلام</li>
+  <li>🔁 استبدال خلال 3 أيام عند خطأ المقاس أو اللون أو عيب التصنيع</li>
+  <li>🚚 توصيل للمكتب أو المنزل</li>
+</ul>
 
 <div class="color-section">
   <div class="section-label" style="margin-top:0;">يرجى اختيار اللون المناسب</div>
@@ -329,7 +344,8 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
 
 <div class="product-description">
   <div class="desc-title">سياسة الاستبدال</div>
-  <div class="desc-body">الاستبدال مضمون في حالة خطأ في المقاس أو اللون، أو عيب في التصنيع، في ظرف أقصاه 3 أيام. تكلفة التوصيل تُحسب وفق ما يتفاهم عليه الزبون مع منصة أثر.
+  <div class="desc-body">الاستبدال مضمون في حالة خطأ في المقاس أو اللون، أو عيب في التصنيع، في ظرف أقصاه 3 أيام. تكلفة توصيل الاستبدال يتم الاتفاق عليها معكم عند التواصل.
+</div>
 </div>
 
 <div class="product-description">
@@ -337,6 +353,9 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
   <div class="desc-body">
     <blockquote class="review">السلام عليكم خويا ان شاء الله راك بخير، إستلمت طلبيتي ليوم، شكرا عجبتني بزاف، ربي يباركلك ان شاء الله</blockquote>
     <blockquote class="review">يعطيكم الصحة. و صلتني الطلبية. ماشاء الله مقارنة مع السعر المناسب ❤️</blockquote>
+    <img class="review-shot" src="review1.webp" alt="تعليق الزبون رجاء عطالله على منتجات أثر" width="720" height="256" loading="lazy">
+    <img class="review-shot" src="review2.webp" alt="تعليق الزبون خالد ريح على منتجات أثر" width="720" height="237" loading="lazy">
+    <img class="review-shot" src="review3.webp" alt="تعليق الزبون taoues_creative على منتجات أثر" width="720" height="222" loading="lazy">
   </div>
 </div>
 
@@ -356,13 +375,13 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
 
     <div class="form-group">
       <label for="phone"><span class="required">*</span>رقم الهاتف الأساسي</label>
-      <input type="tel" id="phone" required placeholder="05 00 00 00 00" pattern="0[567][0-9]{8}" maxlength="10" inputmode="numeric" autocomplete="tel">
+      <input type="tel" id="phone" required placeholder="05 00 00 00 00" pattern="0[567][0-9]{8}" maxlength="20" inputmode="numeric" autocomplete="tel">
       <small id="phone-error" style="color:red;display:none;">أدخل رقم محمول من 10 أرقام يبدأ بـ 05 أو 06 أو 07</small>
     </div>
 
     <div class="form-group">
       <label for="altPhone">رقم هاتف احتياطي (اختياري)</label>
-      <input type="tel" id="altPhone" placeholder="05 00 00 00 00" maxlength="10" inputmode="numeric">
+      <input type="tel" id="altPhone" placeholder="05 00 00 00 00" maxlength="20" inputmode="numeric">
       <small id="altPhone-error" style="color:red;display:none;">يجب أن يتكون الرقم من 10 أرقام ويبدأ بـ 0</small>
     </div>
 
@@ -387,6 +406,7 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
 
     <div id="delivery-unavailable-msg" class="delivery-unavailable hidden">
       &#9888;&#65039; التوصيل غير متاح حالياً لهذه الولاية.
+      <a href="https://wa.me/213550878281" target="_blank" rel="noopener">راسلنا عبر واتساب</a>
     </div>
 
     <div class="form-group hidden" id="office-group">
@@ -407,8 +427,8 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
     <div class="summary" id="summarySection">
       <div class="summary-row"><span>اختيارك</span><span id="choice-text"></span></div>
       <div class="summary-row"><span>سعر المنتج</span><span id="products-cost">0 دج</span></div>
-      <div class="summary-row"><span>سعر التوصيل</span><span id="delivery-cost">0 دج</span></div>
-      <div class="total-row"><span>السعر الإجمالي</span><span id="total-cost">0 دج</span></div>
+      <div class="summary-row"><span>سعر التوصيل</span><span id="delivery-cost">اختر الولاية</span></div>
+      <div class="total-row"><span id="total-label">دون التوصيل</span><span id="total-cost">0 دج</span></div>
     </div>
 
     <button type="submit" class="submit-btn" id="submit-button">تأكيد الطلب</button>
@@ -457,9 +477,6 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
   <a href="https://wa.me/213550878281" target="_blank" rel="noopener" aria-label="واتساب">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
-  <a href="https://wa.me/213659199296" target="_blank" rel="noopener" aria-label="واتساب">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  </a>
 </div>
 
 <script>
@@ -473,6 +490,12 @@ input[type="radio"] { accent-color: #000; width: 18px; height: 18px; }
   var PHONE_REGEX = /^0[567][0-9]{8}$/;
   var ALT_PHONE_REGEX = /^0[0-9]{9}$/;
   function toLatinDigits(v) { return v.replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; }).replace(/[^0-9]/g, ''); }
+  function normalizePhone(v) {
+    var d = toLatinDigits(v);
+    if (/^00213/.test(d) && d.length >= 14) d = '0' + d.slice(5).replace(/^0+/, '');
+    else if (/^213/.test(d) && d.length >= 12) d = '0' + d.slice(3).replace(/^0+/, '');
+    return /^(00)?213/.test(d) ? d : d.slice(0, 10);
+  }
 
   /**
    * ✅ FIX: دالة trackEvent تدعم الآن eventID لتجنب تكرار الأحداث
@@ -806,7 +829,8 @@ var ATHAR_COMMUNES = [
     var col = COLORS.filter(function (c) { return c.id === selectedColor; })[0];
     $('choice-text').textContent = (col ? col.label : '') + ' - ' + (selectedSize ? 'مقاس ' + selectedSize : 'اختر المقاس');
     var pc = $('products-cost'); if (pc) pc.textContent = products + ' دج';
-    var dc = $('delivery-cost'); if (dc) dc.textContent = delivery + ' دج';
+    var dc = $('delivery-cost'); if (dc) dc.textContent = wilaya ? delivery + ' دج' : 'اختر الولاية';
+    $('total-label').textContent = wilaya ? 'السعر الإجمالي' : 'دون التوصيل';
     var tc = $('total-cost'); if (tc) tc.textContent = (products + delivery) + ' دج';
   }
 
@@ -887,7 +911,7 @@ var ATHAR_COMMUNES = [
     if (!PHONE_REGEX.test(phone)) { showMessage('رقم الهاتف يجب أن يتكون من 10 أرقام ويبدأ بـ 05 أو 06 أو 07.', 'error'); return; }
     if (altPhone && !ALT_PHONE_REGEX.test(altPhone)) { showMessage('رقم الهاتف الاحتياطي غير صحيح.', 'error'); return; }
     if (!selectedColor) { showMessage('يرجى اختيار اللون.', 'error'); return; }
-    if (!size) { showMessage('يرجى اختيار المقاس.', 'error'); return; }
+    if (!size) { showMessage('يرجى اختيار المقاس.', 'error'); $('sizesContainer').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (!isDeliveryAvailable(wilayaIndex)) { showMessage('التوصيل غير متاح حالياً لهذه الولاية.', 'warning'); return; }
     if (method === 'office' && !officeName) { showMessage('يرجى اختيار المكتب.', 'error'); return; }
     if (method === 'home' && !communeName) { showMessage('يرجى اختيار البلدية.', 'error'); return; }
@@ -940,8 +964,11 @@ var ATHAR_COMMUNES = [
     isSubmitting = true;
     if (btn) { btn.disabled = true; btn.textContent = 'جاري الإرسال...'; }
 
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 30000);
     try {
       var res = await fetch(GOOGLE_SCRIPT_URL, {
+        signal: ctrl.signal,
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
@@ -950,11 +977,8 @@ var ATHAR_COMMUNES = [
       if (out.message === 'duplicate') { showMessage('طلبك مسجل من قبل، سنتصل بك إن شاء الله.', 'warning'); return; }
       if (out.result !== 'success') throw new Error(out.message || 'save failed');
 
-      // ✅ FIX: تمرير eventID للحدث Lead
-      trackEvent('Lead', {}, dedupKey + '_ld');
-
-      // ✅ FIX: تمرير eventID للحدث Purchase
-      trackEvent('Purchase', { value: total, currency: 'DZD' }, dedupKey + '_pr');
+      // Lead فقط عند تسجيل الطلب. أرسل Purchase من الخادم بعد التأكيد أو التسليم
+      trackEvent('Lead', { value: total, currency: 'DZD' }, dedupKey + '_ld');
 
       showMessage('تمّ تأكيد طلبك ... سنتصل بك إن شاء اللَّه.', 'success');
 
@@ -973,8 +997,9 @@ var ATHAR_COMMUNES = [
       updateSummary();
     } catch (e) {
       console.error('Submit error:', e);
-      showMessage('تعذّر تأكيد الطلب. أعد المحاولة أو راسلنا عبر واتساب.', 'error');
+      showMessage(e.name === 'AbortError' ? 'لم يصلنا تأكيد التسجيل. راسلنا عبر واتساب قبل إعادة المحاولة.' : 'تعذّر تأكيد الطلب. أعد المحاولة أو راسلنا عبر واتساب.', 'error');
     } finally {
+      clearTimeout(timer);
       isSubmitting = false;
       if (btn) { btn.disabled = false; btn.textContent = 'تأكيد الطلب'; }
     }
@@ -1024,7 +1049,7 @@ var ATHAR_COMMUNES = [
 
       var wSel = $('wilaya'); if (wSel) wSel.addEventListener('change', handleWilayaChange);
       var cSel = $('commune'); if (cSel) cSel.addEventListener('change', handleCommuneChange);
-      ['phone', 'altPhone'].forEach(function (id) { $(id).addEventListener('input', function () { this.value = toLatinDigits(this.value); }); });
+      ['phone', 'altPhone'].forEach(function (id) { $(id).addEventListener('input', function () { this.value = normalizePhone(this.value); }); });
       var phEl = $('phone'); if (phEl) phEl.addEventListener('input', validatePhone);
       var altEl = $('altPhone'); if (altEl) altEl.addEventListener('input', validateAltPhone);
 
@@ -1091,7 +1116,7 @@ var ATHAR_COMMUNES = [
 <dialog class="chart" id="sizeChart" aria-label="جدول المقاسات">
   <div class="chart-head"><img src="logooo.png" alt="ATHAR" width="253" height="96" loading="lazy"><button type="button" id="chartClose" aria-label="إغلاق">✕</button></div>
   <table><thead><tr><th>المقاس</th><th>الطول المناسب</th><th>الوزن التقريبي</th></tr></thead><tbody><tr><th scope="row">52</th><td>160–170 سم</td><td>60–70 كغ</td></tr><tr><th scope="row">54</th><td>170–178 سم</td><td>70–88 كغ</td></tr><tr><th scope="row">56</th><td>178–185 سم</td><td>88–95 كغ</td></tr><tr><th scope="row">58</th><td>185–195 سم</td><td>95–105 كغ</td></tr></tbody></table>
-  <p>هذه المقاسات تقديرية وليست جدول مقاسات معتمداً، عند الاتصال بكم يتم تأكيدها بحول الله تعالى.</p>
+  <p>المقاسات تقريبية، ونؤكد معكم المقاس المناسب عند الاتصال بحول الله تعالى.</p>
 </dialog>
 <script>
 (function () {
